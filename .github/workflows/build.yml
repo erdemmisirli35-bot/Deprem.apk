@@ -8,6 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q DepremTR.zip
+      - name: Kod duzeltmeleri
+        working-directory: DepremTR
+        run: |
+          sed -i 's/catch (_: /catch (ignored: /g' app/src/main/java/com/depremtr/app/*.kt
+          sed -i 's|    implementation("androidx.work:work-runtime:2.9.1")|    implementation("androidx.work:work-runtime:2.9.1")\n    implementation("androidx.core:core-ktx:1.13.1")|' app/build.gradle.kts
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
