@@ -13,6 +13,7 @@ jobs:
         run: |
           sed -i 's/catch (_: /catch (ignored: /g' app/src/main/java/com/depremtr/app/*.kt
           sed -i 's|    implementation("androidx.work:work-runtime:2.9.1")|    implementation("androidx.work:work-runtime:2.9.1")\n    implementation("androidx.core:core-ktx:1.13.1")|' app/build.gradle.kts
+          sed -i "s|https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png|https://tile.openstreetmap.org/{z}/{x}/{y}.png|; s|subdomains: 'abcd', maxZoom: 19,|className: 'tiles', maxZoom: 19,|; s|</style>|.tiles{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.7);}</style>|" app/src/main/assets/index.html
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
